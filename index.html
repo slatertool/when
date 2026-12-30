@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no, date=no, address=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-j+6u7f3I7W4s/K4N7PU5EusnsF7gGab1y4zDpveRlrI='; style-src 'sha256-fswKAXDkk/XJnGYswBPsORIxv1NWppo1QYWk/o2dOEs='; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Availability</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#272727;color:#e8e8e8;font:16px/1.5 ui-monospace,"SF Mono",Menlo,"Roboto Mono",Consolas,monospace;-webkit-text-size-adjust:100%}
+header{background:#454545;border-bottom:2px solid #1a1a1a;color:#fff;padding:22px 20px 16px}
+header div{font-size:15px;color:#e2e2e2;line-height:1.4;overflow-wrap:anywhere;white-space:pre-line}
+h1{margin:4px 0 6px;font-size:20px;line-height:1.2}
+h2{margin:0;font-size:18px;line-height:1.3}
+p{margin:0}
+#app{max-width:560px;margin:0 auto}
+main{padding:16px 20px 24px;display:flex;flex-direction:column;gap:12px}
+.card,.btn{background:#454545;box-shadow:inset -1px -1px #1a1a1a,inset 1px 1px #6a6a6a,inset -2px -2px #2e2e2e,inset 2px 2px #5a5a5a}
+.card{padding:16px;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}
+.btn{font:inherit;font-weight:700;color:#e8e8e8;border:0;border-radius:0;min-height:50px;padding:8px 12px;width:100%;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;cursor:pointer;touch-action:manipulation}
+.main{background:#38557f;color:#fff}
+.row{display:flex;gap:8px;align-items:center}
+.row b{flex:1}
+.row .fit{width:auto;min-height:44px}
+.day{padding:8px 8px 8px 12px;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+.day>span:last-child{display:flex;gap:4px}
+.day .btn{min-width:44px;min-height:44px;width:auto;padding:0 8px;font-size:14px;background:#525252}
+.btn[aria-pressed=true],.box{box-shadow:inset 1px 1px #1a1a1a,inset -1px -1px #6a6a6a,inset 2px 2px #0a0a0a,inset -2px -2px #5a5a5a}
+.day .yes[aria-pressed=true]{background:#2b4a73}.day .maybe[aria-pressed=true]{background:#6a4a1c}.day .no[aria-pressed=true]{background:#7a2c2c}
+label{font-weight:600;font-size:15px;display:flex;flex-direction:column;gap:6px}
+input,.box{font:inherit;font-weight:400;padding:12px;border:0;border-radius:0;background:#1e1e1e;color:#f0f0f0;width:100%}
+input{box-shadow:inset 1px 1px #1a1a1a,inset -1px -1px #6a6a6a,inset 2px 2px #0a0a0a}
+.box{color:#a9c4f0;font-weight:700;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.problem{color:#ffb4a8;font-weight:600}
+footer{padding:0 20px 24px;text-align:center;font-size:12px;color:#d0d0d0}
+:focus-visible{outline:2px solid #a9c4f0;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"><noscript><main>This page needs JavaScript.</main></noscript></div>
+<script>(()=>{var te=12*60;var C=e=>new Date(`${e}T12:00:00`),D=e=>String(e).padStart(2,"0"),N=e=>`${e.getFullYear()}-${D(e.getMonth()+1)}-${D(e.getDate())}`,R=e=>typeof e=="string"&&/^\d{4}-\d{2}-\d{2}$/.test(e)&&N(C(e))===e;function L(e,t){let n=C(e);return n.setDate(n.getDate()+t),N(n)}var O=1;var k=200,v=60;function F(e){let t=4294967295;for(let n of new TextEncoder().encode(e)){t^=n;for(let r=0;r<8;r++)t=t>>>1^(t&1?3988292384:0)}return((t^4294967295)>>>0).toString(16).padStart(8,"0").slice(0,6)}function U(e){let t=e.replace(/^#/,"").split("."),n=Number(t.shift()),r=t.pop(),o=t.join("");if(!o||o.length!==n||F(o)!==r)return null;try{let a=Uint8Array.from(atob(o.replace(/-/g,"+").replace(/_/g,"/")),u=>u.charCodeAt(0)),g=JSON.parse(new TextDecoder("utf-8",{fatal:!0}).decode(a));if(typeof g[0]=="number"&&g[0]>O)return"newer";let[,h,m,y,A,E,p,l,f,d,b]=g;return![h,m,y,A,E,p,d,b].every(u=>typeof u=="string")||!R(l)?null:{token:h,film:m,by:y,to:A,guardian:E,message:p,phone:d,email:b,dates:[l,...f.map(u=>L(l,u))]}}catch{return null}}var S="0123456789ABCDEFGHJKMNPQRSTVWXYZ";function Z(e){let t=0,n=0,r="";return e.forEach(o=>{for(t=t<<8|o,n+=8;n>=5;)n-=5,r+=S[t>>n&31];t&=(1<<n)-1}),n>0?r+S[t<<5-n&31]:r}function J(e){let t=0,n=0,r=[];for(let o of e){let a=S.indexOf(o);if(a===-1)throw new Error("Not a code");t=t<<5|a,n+=5,n>=8&&(n-=8,r.push(t>>n&255),t&=(1<<n)-1)}return r}var V=[null,"yes","maybe","no"],P=(e,t)=>[...e.trim()].slice(0,t).join("");function H(e){let t=g=>[...new TextEncoder().encode(g)],n=t(P(e.name,v)),r=[];e.answers.forEach((g,h)=>{h%4===0&&r.push(0),r[r.length-1]|=V.indexOf(g)<<h%4*2});let o=e.made_at,a=Z([O,...J(e.token),o>>>24&255,o>>>16&255,o>>>8&255,o&255,e.answers.length,...r,n.length,...n,...t(P(e.note,k))]);return`SLATER-${a}-${F(a).toUpperCase()}`}var B=e=>e.trim().split(/\s+/)[0]??"";function s(e,t={},...n){let r=document.createElement(e);return Object.entries(t).forEach(([o,a])=>typeof a=="function"?r.addEventListener(o,a):r.setAttribute(o,a)),r.append(...n.flat().filter(o=>o!==null&&o!==!1)),r}var x=(e,t,n="")=>s("button",{type:"button",class:`btn ${n}`,click:t},e),j=(e,t,n="")=>s("a",{class:`btn ${n}`,href:t},e),Q=document.getElementById("app");function T(e,t,n,...r){document.title=t,Q.replaceChildren(s("header",{},s("div",{},e),s("h1",{},t),n!==""&&s("div",{},n)),s("main",{},...r),s("footer",{},"Nothing you enter is stored here. Made with Slater"))}var X=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent),q=(e,t)=>`sms:${e.replace(/[^\d+]/g,"")}${X?"&":"?"}body=${encodeURIComponent(t)}`,z=(e,t,n)=>`mailto:${encodeURIComponent(e).replace(/%40/g,"@")}?subject=${encodeURIComponent(t)}&body=${encodeURIComponent(n.replace(/\n/g,`\r
+`))}`,G=e=>new Date(`${e}T12:00:00`).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",...e.slice(0,4)!==String(new Date().getFullYear())&&{year:"2-digit"}}),Y=[["yes","Yes"],["maybe","Maybe"],["no","No"]];function ee(e){let t=e.dates.map(()=>null),n="",r="",o=e.by||"the production",a=e.guardian&&e.to?`Which days can ${e.to} do?`:"Which days can you do?",g=e.guardian||e.to,h=[g?`Hi ${g}!`:`From ${o}.`,e.message].filter(Boolean).join(" "),m=p=>t.filter(l=>l===p).length,y=e.to==="";function A(){let p=s("b"),l=s("div",{class:"problem",role:"alert"}),f=[],d=()=>{let i=m(null);p.textContent=i===0?"All answered":i===1?"1 day left":`${i} days left`,l.textContent="",f.forEach(c=>c())},b=e.dates.map((i,c)=>s("div",{class:"card day"},s("span",{},G(i)),s("span",{role:"group","aria-label":G(i)},Y.map(([w,M])=>{let $=x(M,()=>{t[c]=w,d()},w);return f.push(()=>$.setAttribute("aria-pressed",String(t[c]===w))),$})))),u=(i,c,w,M,$,K={})=>{let _=s("input",{type:"text",maxlength:String(w),placeholder:M,...K,input:W=>$(W.target.value)});return _.value=c,s("label",{},i,_)};d(),T(e.film,a,h,y&&u("Your name",r,v,"First and last",i=>r=i,{autocomplete:"name"}),e.dates.length>1&&s("div",{class:"row"},p,x("Yes to All",()=>{t.fill("yes"),d()},"fit")),b,u("Anything they should know?",n,k,"Free after 10 on the 20th",i=>n=i),l,x("Done",()=>{y&&!r.trim()?l.textContent="Add your name at the top, so they know who this is from.":m(null)===t.length?l.textContent="Answer at least one day first.":E()},"main"))}function E(){let p=H({token:e.token,made_at:Math.floor(Date.now()/6e4),answers:t,name:y?r:"",note:n}),l=`Availability${e.film?` for ${e.film}`:""}`,f=[`${y?`${r.trim()}: `:e.guardian?`${e.to}: `:""}${l}`,n.trim()&&`“${n.trim()}”`,p].filter(Boolean).join(`
+
+`),d=x("Copy",()=>{navigator.clipboard.writeText(f).then(()=>d.textContent="Copied",()=>d.textContent="Couldn’t copy"),setTimeout(()=>d.textContent="Copy",1800)}),b=(c="")=>j("Send by Text",q(e.phone,f),c),u=(c="")=>j("Send by Email",z(e.email,l,f),c),i=e.email!==""&&e.phone==="";T(e.film,a,"",s("div",{class:"card"},s("h2",{},"One last step"),s("p",{},`Your answers are in this code. Send it to ${B(o)==="the"?o:e.by}, and you’re done.`),s("div",{class:"box",id:"code"},p)),i?u("main"):b("main"),s("div",{class:"row"},i?b():u(),d),s("div",{class:"card"},[...Y.map(([c,w])=>`${w}: ${m(c)}`),m(null)>0&&`Not answered: ${m(null)}`].filter(Boolean).join(" · ")),x("Change My Answers",()=>{A(),scrollTo(0,0)}),s("p",{},"If something changes later, open the link again and send a new reply.")),scrollTo(0,0)}A()}function I(){if(scrollTo(0,0),location.hash.length<2)return T("Slater","Availability","This page is for answering a link that someone using Slater has sent you.");let e=U(location.hash);e==="newer"?T("Slater","Refresh this page","This link needs a newer version of the page. Refresh it, or try again in a few minutes."):e?ee(e):T("Slater","This link didn’t arrive whole","Part of it was cut off or changed on the way. Ask for it to be sent again, by email if this one was a text.")}addEventListener("hashchange",I);I();})();</script>
+</body>
+</html>
